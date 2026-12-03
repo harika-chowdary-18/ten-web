@@ -4,52 +4,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Tasks | To-Do List</title>
+    <title>Daily Tasks - Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <main class="todo-container">
+    <main class="dashboard">
 
-        <header class="header">
-            <h1>Daily Tasks</h1>
-            <p>Organize your day, one task at a time.</p>
+        <header class="page-header">
+            <div>
+                <h1>Task Dashboard</h1>
+                <p>Manage and track your daily activities.</p>
+            </div>
+            <span class="dashboard-label">Daily Tasks</span>
         </header>
 
-        <section class="task-input">
-            <label for="taskInput">Add a new task</label>
-            <div class="input-group">
+        <!-- Dashboard Statistics -->
+        <section class="stats-grid" aria-label="Task statistics">
+
+            <article class="stat-card">
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </article>
+
+            <article class="stat-card completed-card">
+                <h2 id="completedTasks">0</h2>
+                <p>Completed</p>
+            </article>
+
+            <article class="stat-card pending-card">
+                <h2 id="pendingTasks">0</h2>
+                <p>Pending</p>
+            </article>
+
+            <article class="stat-card priority-card">
+                <h2 id="highPriorityTasks">0</h2>
+                <p>High Priority</p>
+            </article>
+
+        </section>
+
+        <!-- Add Task -->
+        <section class="panel">
+            <h2>Add New Task</h2>
+
+            <form id="taskForm" class="task-form">
+
                 <input
                     type="text"
                     id="taskInput"
-                    placeholder="Enter your task..."
+                    placeholder="Enter a task..."
+                    aria-label="Task name"
+                    required
                 >
-                <button id="addButton">Add</button>
+
+                <select id="categoryInput" aria-label="Task category">
+                    <option value="Personal">Personal</option>
+                    <option value="Education">Education</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="priorityInput" aria-label="Task priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+
+            </form>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="panel">
+
+            <h2>Find Your Tasks</h2>
+
+            <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search tasks..."
+                aria-label="Search tasks"
+            >
+
+            <div class="filters">
+
+                <div class="filter-group">
+                    <label for="statusFilter">Status</label>
+                    <select id="statusFilter">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Education">Education</option>
+                        <option value="Work">Work</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="priorityFilter">Priority</label>
+                    <select id="priorityFilter">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
             </div>
         </section>
 
-        <section class="task-summary">
-            <div class="summary-card">
-                <h2 id="totalTasks">0</h2>
-                <p>Total Tasks</p>
-            </div>
+        <!-- Task List -->
+        <section class="panel">
 
-            <div class="summary-card">
-                <h2 id="completedTasks">0</h2>
-                <p>Completed</p>
-            </div>
-        </section>
-
-        <section class="task-section">
             <h2>My Tasks</h2>
-            <ul id="taskList">
-                <!-- Tasks will appear here -->
-            </ul>
-            <p id="emptyMessage">No tasks yet. Add your first task!</p>
+
+            <ul id="taskList" class="task-list"></ul>
+
+            <p id="emptyMessage" class="empty-message">
+                No tasks found.
+            </p>
+
         </section>
 
-        <footer class="footer">
-            <p>Stay focused. Keep moving forward.</p>
+        <footer>
+            <p>Daily Tasks | Built with HTML, CSS and Vanilla JavaScript</p>
         </footer>
 
     </main>
