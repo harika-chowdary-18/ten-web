@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Tasks | To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="todo-container">
+
+        <header class="header">
+            <h1>Daily Tasks</h1>
+            <p>Organize your day, one task at a time.</p>
+        </header>
+
+        <section class="task-input">
+            <label for="taskInput">Add a new task</label>
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task..."
+                >
+                <button id="addButton">Add</button>
+            </div>
+        </section>
+
+        <section class="task-summary">
+            <div class="summary-card">
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="completedTasks">0</h2>
+                <p>Completed</p>
+            </div>
+        </section>
+
+        <section class="task-section">
+            <h2>My Tasks</h2>
+            <ul id="taskList">
+                <!-- Tasks will appear here -->
+            </ul>
+            <p id="emptyMessage">No tasks yet. Add your first task!</p>
+        </section>
+
+        <footer class="footer">
+            <p>Stay focused. Keep moving forward.</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
