@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,12 +15,11 @@
                 <h1>Task Dashboard</h1>
                 <p>Manage and track your daily activities.</p>
             </div>
-            <span class="dashboard-label">Daily Tasks</span>
+            <span class="dashboard-label">Daily Tasks • Polished UI</span>
         </header>
 
         <!-- Dashboard Statistics -->
         <section class="stats-grid" aria-label="Task statistics">
-
             <article class="stat-card">
                 <h2 id="totalTasks">0</h2>
                 <p>Total Tasks</p>
@@ -41,7 +39,6 @@
                 <h2 id="highPriorityTasks">0</h2>
                 <p>High Priority</p>
             </article>
-
         </section>
 
         <!-- Add Task -->
@@ -49,7 +46,6 @@
             <h2>Add New Task</h2>
 
             <form id="taskForm" class="task-form">
-
                 <input
                     type="text"
                     id="taskInput"
@@ -71,15 +67,19 @@
                     <option value="High">High Priority</option>
                 </select>
 
-                <button type="submit">Add Task</button>
+                <input
+                    type="date"
+                    id="dueDateInput"
+                    aria-label="Due date"
+                >
 
+                <button type="submit">Add Task</button>
             </form>
         </section>
 
-        <!-- Search and Filters -->
+        <!-- Search, Filters & Sorting -->
         <section class="panel">
-
-            <h2>Find Your Tasks</h2>
+            <h2>Find & Sort Tasks</h2>
 
             <input
                 type="search"
@@ -90,13 +90,13 @@
             >
 
             <div class="filters">
-
                 <div class="filter-group">
                     <label for="statusFilter">Status</label>
                     <select id="statusFilter">
                         <option value="all">All Tasks</option>
                         <option value="pending">Pending</option>
                         <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
                     </select>
                 </div>
 
@@ -121,20 +121,44 @@
                     </select>
                 </div>
 
+                <div class="filter-group">
+                    <label for="sortBy">Sort By</label>
+                    <select id="sortBy">
+                        <option value="newest">Newest First</option>
+                        <option value="priority">Highest Priority</option>
+                        <option value="dueDate">Earliest Due Date</option>
+                    </select>
+                </div>
             </div>
         </section>
 
         <!-- Task List -->
         <section class="panel">
+            <div class="list-header">
+                <h2>My Tasks</h2>
+                <div class="list-actions">
+                    <button type="button" id="fetchSampleBtn" class="secondary-button">
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-label">Import API Tasks</span>
+                    </button>
+                    <button type="button" id="clearCompletedBtn" class="secondary-button">
+                        Clear Completed
+                    </button>
+                </div>
+            </div>
 
-            <h2>My Tasks</h2>
+            <!-- Skeleton Loading Placeholder (shown during async fetch) -->
+            <div id="skeletonLoader" class="skeleton-list" hidden aria-hidden="true">
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+            </div>
 
             <ul id="taskList" class="task-list"></ul>
 
             <p id="emptyMessage" class="empty-message">
                 No tasks found.
             </p>
-
         </section>
 
         <footer>
@@ -142,6 +166,9 @@
         </footer>
 
     </main>
+
+    <!-- Custom Toast Notification Stack -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <script src="script.js"></script>
 </body>
