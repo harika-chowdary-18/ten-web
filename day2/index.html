@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Weather Explorer</h1>
+        <p>Discover current weather conditions around the world</p>
+    </header>
+
+    <main class="container">
+
+        <section class="search-section">
+            <h2>Search City Weather</h2>
+
+            <form id="weatherForm">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city name..."
+                    required
+                >
+                <button type="submit" id="searchButton">Search</button>
+            </form>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="weather-section">
+            <h2>Weather Information</h2>
+            <div id="weatherCards" class="weather-grid"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Weather Explorer | Powered by Open-Meteo API</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
