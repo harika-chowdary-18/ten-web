@@ -1,174 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Tasks - Dashboard</title>
+    <title>Smart Task & Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <main class="dashboard">
+    <header class="main-header">
+        <h1>Smart Task & Weather Dashboard</h1>
+        <p>Manage your daily tasks and check the weather.</p>
+    </header>
 
-        <header class="page-header">
-            <div>
-                <h1>Task Dashboard</h1>
-                <p>Manage and track your daily activities.</p>
+    <main class="container">
+
+        <!-- TASK DASHBOARD -->
+        <section class="section">
+            <h2>Task Dashboard</h2>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>High Priority</h3>
+                    <p id="highPriorityTasks">0</p>
+                </div>
             </div>
-            <span class="dashboard-label">Daily Tasks • Polished UI</span>
-        </header>
 
-        <!-- Dashboard Statistics -->
-        <section class="stats-grid" aria-label="Task statistics">
-            <article class="stat-card">
-                <h2 id="totalTasks">0</h2>
-                <p>Total Tasks</p>
-            </article>
-
-            <article class="stat-card completed-card">
-                <h2 id="completedTasks">0</h2>
-                <p>Completed</p>
-            </article>
-
-            <article class="stat-card pending-card">
-                <h2 id="pendingTasks">0</h2>
-                <p>Pending</p>
-            </article>
-
-            <article class="stat-card priority-card">
-                <h2 id="highPriorityTasks">0</h2>
-                <p>High Priority</p>
-            </article>
-        </section>
-
-        <!-- Add Task -->
-        <section class="panel">
-            <h2>Add New Task</h2>
+            <!-- ADD TASK FORM -->
+            <h3 class="subheading">Add a New Task</h3>
 
             <form id="taskForm" class="task-form">
                 <input
                     type="text"
                     id="taskInput"
-                    placeholder="Enter a task..."
-                    aria-label="Task name"
+                    placeholder="Enter your task"
                     required
                 >
 
-                <select id="categoryInput" aria-label="Task category">
+                <select id="categoryInput">
                     <option value="Personal">Personal</option>
                     <option value="Education">Education</option>
                     <option value="Work">Work</option>
                     <option value="Other">Other</option>
                 </select>
 
-                <select id="priorityInput" aria-label="Task priority">
+                <select id="priorityInput">
                     <option value="Low">Low Priority</option>
-                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="Medium">Medium Priority</option>
                     <option value="High">High Priority</option>
                 </select>
 
-                <input
-                    type="date"
-                    id="dueDateInput"
-                    aria-label="Due date"
-                >
-
                 <button type="submit">Add Task</button>
             </form>
-        </section>
 
-        <!-- Search, Filters & Sorting -->
-        <section class="panel">
-            <h2>Find & Sort Tasks</h2>
-
-            <input
-                type="search"
-                id="searchInput"
-                class="search-input"
-                placeholder="Search tasks..."
-                aria-label="Search tasks"
-            >
+            <!-- SEARCH AND FILTERS -->
+            <h3 class="subheading">Manage Your Tasks</h3>
 
             <div class="filters">
-                <div class="filter-group">
-                    <label for="statusFilter">Status</label>
-                    <select id="statusFilter">
-                        <option value="all">All Tasks</option>
-                        <option value="pending">Pending</option>
-                        <option value="completed">Completed</option>
-                        <option value="overdue">Overdue</option>
-                    </select>
-                </div>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
 
-                <div class="filter-group">
-                    <label for="categoryFilter">Category</label>
-                    <select id="categoryFilter">
-                        <option value="all">All Categories</option>
-                        <option value="Personal">Personal</option>
-                        <option value="Education">Education</option>
-                        <option value="Work">Work</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
 
-                <div class="filter-group">
-                    <label for="priorityFilter">Priority</label>
-                    <select id="priorityFilter">
-                        <option value="all">All Priorities</option>
-                        <option value="High">High</option>
-                        <option value="Medium">Medium</option>
-                        <option value="Low">Low</option>
-                    </select>
-                </div>
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Education">Education</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
 
-                <div class="filter-group">
-                    <label for="sortBy">Sort By</label>
-                    <select id="sortBy">
-                        <option value="newest">Newest First</option>
-                        <option value="priority">Highest Priority</option>
-                        <option value="dueDate">Earliest Due Date</option>
-                    </select>
-                </div>
+                <select id="priorityFilter">
+                    <option value="All">All Priorities</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
             </div>
+
+            <!-- TASK LIST -->
+            <div id="taskList" class="task-list"></div>
         </section>
 
-        <!-- Task List -->
-        <section class="panel">
-            <div class="list-header">
-                <h2>My Tasks</h2>
-                <div class="list-actions">
-                    <button type="button" id="fetchSampleBtn" class="secondary-button">
-                        <span class="btn-spinner" aria-hidden="true"></span>
-                        <span class="btn-label">Import API Tasks</span>
-                    </button>
-                    <button type="button" id="clearCompletedBtn" class="secondary-button">
-                        Clear Completed
-                    </button>
-                </div>
-            </div>
-
-            <!-- Skeleton Loading Placeholder (shown during async fetch) -->
-            <div id="skeletonLoader" class="skeleton-list" hidden aria-hidden="true">
-                <div class="skeleton-row"></div>
-                <div class="skeleton-row"></div>
-                <div class="skeleton-row"></div>
-            </div>
-
-            <ul id="taskList" class="task-list"></ul>
-
-            <p id="emptyMessage" class="empty-message">
-                No tasks found.
+        <!-- WEATHER DASHBOARD -->
+        <section class="section weather-section">
+            <h2>Weather Dashboard</h2>
+            <p class="section-description">
+                Check current weather conditions in any city.
             </p>
-        </section>
 
-        <footer>
-            <p>Daily Tasks | Built with HTML, CSS and Vanilla JavaScript</p>
-        </footer>
+            <form id="weatherForm" class="weather-search">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Enter city name (e.g. Hyderabad)"
+                    required
+                >
+                <button type="submit" id="weatherBtn">
+                    Get Weather
+                </button>
+            </form>
+
+            <p id="weatherMessage" role="status" aria-live="polite"></p>
+
+            <div id="weatherCard" class="weather-card"></div>
+        </section>
 
     </main>
 
-    <!-- Custom Toast Notification Stack -->
-    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <footer>
+        <p>Smart Task & Weather Dashboard | Built with HTML, CSS and Vanilla JavaScript</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
